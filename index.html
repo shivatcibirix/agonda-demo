@@ -1,0 +1,708 @@
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+		<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/css/bootstrap-select.css">
+		<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link href="homepage.css" rel="stylesheet">
+		<style>
+			/*@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');*/
+			@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+			body { font-family: "DM Sans", sans-serif; font-size: 18px; font-weight: 400; color: #000000; line-height: 30px; padding: 100px 0 0 0; }
+			p + p { padding: 15px 0 0 0; }
+			.text_center { text-align: center; }
+			.container { width: 1410px; max-width: 100%; }
+
+			.site_btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none!important; gap: 0 10px; position: relative; overflow: hidden; cursor: pointer; border-radius: 51px; transition: all 0.5s; box-shadow: 0 4px 10px 0 rgba(0,0,0,0.25); padding: 10px 25px; background-color: transparent; border: 1px solid #BFBFBF; }
+			.site_btn .icon svg path { transition: all 0.5s; }
+			.site_btn .number { transition: all 0.5s; font-size: 18px; font-weight: 600; color: #000; }
+			.site_btn:hover { background-color: #1C1108!important; }
+			.site_btn:hover .icon svg path { fill: #fff!important; }
+			.site_btn:hover .number { color: #fff!important; }
+			.site_btn.check_price { background-color: #2D6927; }
+			.site_btn.check_price .number { color: #fff; }
+
+			.site_flex { display: flex; }
+
+			.heading_box {   }
+			.heading_box .section_tagline { font-size: 18px; font-weight: 400; letter-spacing: 4px; text-transform: uppercase; padding: 0 0 10px 0; }
+			.heading_box .section_heading { font-size: 54px; line-height: 58px; color: #1C1108; font-family: "Fraunces", serif; font-weight: 400; margin: 0 0 0 0; }
+			.heading_box .section_heading span { color:#2D6927; }
+
+			.homepage section { padding: 70px 0; }
+
+			.homepage_banner { background-image: url('images/agonda-homepage-banner.webp'); background-repeat: no-repeat; background-position:center center; height: 100vh; display: flex; align-items: center; position: relative; padding: 0 0 0 0!important; }
+			.homepage_banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background-color: rgba(0,0,0,0.6); }
+			.homepage_banner .homepage_content { position:relative; z-index:2; text-align:center; }
+			.homepage_banner .homepage_content .tripadvisor { padding: 0 0 0 0; }
+			.homepage_banner .homepage_content .banner_heading { font-size: 124px; line-height: 116px; color: #FCF5EA; font-family: "Fraunces", serif; font-weight: 400; font-style: italic; margin: 0 0 0 0; padding: 40px 0; letter-spacing: 1px; text-edge: cap; text-shadow: 0 8px 10px rgba(0, 0, 0, 0.90); }
+			.homepage_banner .homepage_content .tagline { color: #FCF5EA; font-size: 20px; font-weight: 400; padding: 0 0 25px 0; text-shadow: 0 0 6px #000; line-height: 30px; }
+			.homepage_banner .homepage_content .call_btn { border: 2px solid #fff; padding: 10px 40px; background-color: rgba(255, 255, 255, 0.80); backdrop-filter: blur(3px); }
+			.homepage_banner .homepage_content .call_btn .icon { display: flex; }
+			.homepage_banner .homepage_content .call_btn .number { line-height:1; font-size: 30px; font-weight: 600; color: #000; }
+			.homepage_banner .homepage_content .call_btn:hover { background-color: #2D6927;  }
+			.homepage_banner .homepage_content .call_btn:hover .icon svg path { fill: #fff; }
+			.homepage_banner .homepage_content .call_btn:hover .number { color: #fff; }
+
+			
+			.our_story { background-color: #FCF5EA; background-image: url('images/wave.webp'); background-repeat: no-repeat; background-position:top center; text-align: center; }
+			.our_story .heading_box { text-align: center; }
+			.our_story .section_content { padding: 30px 0 0 0; }
+			.our_story .video_wrapper { display: inline-flex; position: relative; border-radius: 30px; margin: 40px 0 0 0; }
+			.our_story .video_wrapper .video_badge { position: absolute; left: 0; top: 50%; width: 150px; transform: translate(-50%, -50%); }
+			.our_story .video_wrapper video { border-radius: 30px; width: 900px; height: auto; }
+
+			.welcome_to_agonda { background-color: #F0E8D4; }
+			.welcome_to_agonda .heading_box .section_heading span { display: block; }
+			.welcome_to_agonda #accomodation_type { border-bottom: 2px solid rgba(45, 105, 39, 0.25); padding: 0 0 15px 0; }
+			.welcome_to_agonda #accomodation_type .nav-item {  }
+			.welcome_to_agonda #accomodation_type .nav-item .nav-link { background-color: transparent; border: 0; color: #2D6927; font-size: 16px; font-weight: 500; padding: 0 15px; line-height: 1; position: relative; }
+			.welcome_to_agonda #accomodation_type .nav-item.active .nav-link::before { content: ""; position: absolute; left: 0; right: 0; bottom: -16px; height: 2px; background-color: rgba(45, 105, 39, 1);  }
+			.welcome_to_agonda #accomodation_type_content { padding: 25px 0 0 0; }
+			.welcome_to_agonda .site_flex { gap: 0 0; }
+			.welcome_to_agonda .site_flex .media_box { width: 50%; }
+			.welcome_to_agonda .site_flex .media_box img { border-radius: 30px; }
+			.welcome_to_agonda .site_flex .content_box { width: 50%; padding: 0 0 0 80px; }
+			.welcome_to_agonda .site_flex .content_box .index { font-size: 96px; line-height: 1; color: rgba(45, 105, 39, 0.25);; font-family: "Fraunces", serif; font-weight: 600; padding: 0 0 15px 0; }
+			.welcome_to_agonda .site_flex .content_box .title { color: #1C1108; font-family: "Fraunces", serif; font-size: 34px; padding: 0 0 15px 0; }
+			.welcome_to_agonda .site_flex .content_box .description { padding: 0 0 15px 0; }
+			.welcome_to_agonda .site_flex .content_box .our_usp { margin: 0 0 25px 0; padding: 0 0 25px 0; list-style-type: none; display: flex; flex-wrap: wrap; gap: 20px 0; border-bottom: 2px solid rgba(45, 105, 39, 0.25); }
+			.welcome_to_agonda .site_flex .content_box .our_usp li { width: 50%; display:flex; gap: 15px; color: #2D6927;  }
+			.welcome_to_agonda .site_flex .content_box .our_usp li img { width: 32px; height: auto; }
+			.welcome_to_agonda .site_flex .content_box .cta_box { display: flex; gap: 20px; }
+			.welcome_to_agonda .site_flex .content_box .cta_box .site_btn.call_btn { background-color: #fff; }
+			.welcome_to_agonda .site_flex .content_box .cta_box .site_btn.call_btn .number { color: #1C1108; }
+
+			.cta_usp { background-color: #2D6927; }
+			.cta_usp .site_flex { justify-content: space-between; gap: 50px; }
+			.cta_usp .site_flex .usp_item { text-align: center; }
+			.cta_usp .site_flex .usp_item .usp_icon { padding: 0 0 25px 0; }
+			.cta_usp .site_flex .usp_item .usp_content {  padding: 0 0 0 0; }
+			.cta_usp .site_flex .usp_item .usp_content .heading { font-size: 26px; color: #fff; font-family: "Fraunces", serif; font-weight: 300; margin: 0 0 0 0; padding: 0 0 15px 0; }
+			.cta_usp .site_flex .usp_item .usp_content .sub_heading { font-size: 18px; line-height: 30px; color: #fff; font-weight: 300;  }
+
+			.visual_journey { background-color: #FCF5EA; }
+
+			.the_destination { background-color: #F0E8D4;  }
+			.the_destination .heading_box .section_heading span { display: block; }
+			.the_destination .section_content { padding: 30px 0 0 0; }
+			.the_destination .media_box {  }
+			.the_destination .getting_here { background-color: #FCF5EA; padding: 20px; margin: 30px 0 0 0; border-radius: 30px; display: flex; gap: 20px; }
+			.the_destination .getting_here .icon { flex: 0 0 auto; }
+			.the_destination .getting_here .content_box {  }
+			.the_destination .getting_here .content_box .heading { color: #1C1108; font-size: 26px; padding: 0 0 10px 0; font-weight: 400; }
+			.the_destination .getting_here .content_box .description {  }
+
+			.reserve_your_hut { background-color: #2D6927; }
+			.reserve_your_hut .site_flex { justify-content: space-between; align-items:center; gap: 50px; }
+			.reserve_your_hut .heading_box .section_tagline { color: #fff; }
+			.reserve_your_hut .heading_box .section_heading { color: #fff; padding: 0 0 20px 0; }
+			.reserve_your_hut .heading_box p { color: #fff; margin: 0 0 0 0; }
+			.reserve_your_hut .cta_box { display: flex; flex-direction: column; gap: 20px; align-items: flex-end; }
+			.reserve_your_hut .cta_box .call_btn { border: 2px solid #fff; padding: 10px 25px; background-color: rgba(255, 255, 255, 0.80); backdrop-filter: blur(3px); }
+			.reserve_your_hut .cta_box .call_btn .icon { display: flex; }
+			.reserve_your_hut .cta_box .call_btn .number { line-height:1; font-size: 26px; font-weight: 600; color: #000; }
+			.reserve_your_hut .cta_box .call_btn:hover { background-color: #2D6927;  }
+			.reserve_your_hut .cta_box .call_btn:hover .icon svg path { fill: #fff; }
+			.reserve_your_hut .cta_box .call_btn:hover .number { color: #fff; }
+			.reserve_your_hut .cta_box .mail_cta { color: #fff; font-size: 20px; }
+			.reserve_your_hut .cta_box .mail_cta a { text-decoration: underline; color: #fff; }
+
+			.guest_stories {  }
+			.guest_stories .heading_box { text-align: center; }
+			.guest_stories .review_box { padding: 40px 0 0 0; }
+			.guest_stories .cta_row { padding: 40px 0 0 0; text-align: center; }
+
+			.visual_journey {  }
+			.visual_journey .cta_row { padding: 40px 0 0 0; text-align: center; }
+
+			footer { background-image: url('images/footer-bg.webp'); background-repeat: no-repeat; background-position:top left; background-size: cover; }
+			footer address { margin: 0 0 0 0; }
+			footer .footer_row_1 { padding: 60px 0; }
+			footer .footer_row_1 .site_flex { justify-content: space-between; gap: 0 50px;  }
+			footer .footer_row_1 .site_flex .col {  }
+			footer .footer_row_1 .site_flex .col .widget_title { position: relative; color: #2D6927; margin: 0 0 0 0; padding: 0 0 15px 0; font-size: 18px; line-height: 1; text-transform: uppercase; letter-spacing: 2px; }
+			footer .footer_row_1 .site_flex .col .widget_title::before { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 50px; background-color: #2D6927; }
+			footer .footer_row_1 .site_flex .col .widget_list { list-style-type: none; margin: 15px 0 0 0; padding: 0 0 0 0;  }
+			footer .footer_row_1 .site_flex .col .widget_list li { padding: 10px 0 0 0; }
+			footer .footer_row_1 .site_flex .col .widget_list li a { color: #1C1108; font-size: 18px; font-weight: 400; text-decoration: none; transition: 0.5s all; }
+			footer .footer_row_1 .site_flex .col .widget_list li a:hover { color: #2D6927; }
+			footer .footer_row_1 .site_flex .col_3 { padding: 0 0 0 0; max-width: 400px; }
+			footer .footer_row_1 .site_flex .col_3 .icon_box { padding: 2px 0 0 0; }
+			footer .footer_row_1 .site_flex .col_3 .widget_list li { display: flex; justify-content: flex-start; gap: 15px; }
+			footer .footer_row_1 .site_flex .col_4 .social_media { text-align: center; }
+			footer .footer_row_1 .site_flex .col_4 .social_media + .social_media { margin: 20px 0 0 0; }
+			footer .footer_row_1 #agonda_social_links { display: flex; gap: 15px; margin: 20px 0 0 10px; padding: 0; list-style-type: none; }
+			footer .footer_row_2 { padding: 0 0 0 0; }
+			footer .footer_row_2 .copyright { border-top: 2px solid #E9E9E9; padding: 30px 0; font-weight: 400; text-align: center; color: #616161; }
+
+			.site-header { background-color: rgba(252, 245, 234, 0.9); position: fixed; z-index: 3; top: 0; left: 0; right: 0; }
+			.site-header .site_flex { justify-content: space-between; height: 100px; }
+			.site-header .site_flex #primary-nav { display: flex; transition: all 0.3s; }
+			.site-header .site_flex #primary-nav ul { display: flex; margin: 0 0 0 0; padding: 0 0 0 0; list-style-type: none; align-items: center; gap: 20px; }
+			.site-header .site_flex #primary-nav ul li a { color: rgba(28, 17, 8, 1); font-weight: 600; text-decoration: none; transition: all 0.5s; white-space: nowrap; }
+			.site-header .site_flex #primary-nav ul li a:hover { color: #2D6927; }
+			.site-header .site_flex .logo { display: inline-block; vertical-align: middle; }
+			.site-header .site_flex .logo_box {  }
+			.site-header .site_flex .logo_box .mobile_cta_box { display: none; }
+			.site-header .mobile_menu_toggler { display: none; }
+			
+			@media(max-width: 1199px)
+			{
+				body { padding: 60px 0 0 0; }
+				.site-header { background-color: #fcf5ea; }
+				.site-header .site_flex { height: 60px; width: 100%; }
+				.site-header .site_flex .logo_box { display: flex; width: 100%; justify-content: space-between; }
+				.site-header .site_flex #primary-nav { position: fixed; background-color: #fcf5ea; top: 0; right: 0; height: 100vh; width: 280px; display: flex; align-items: flex-start; transform: translateX(100%); padding: 15px; flex-direction: column; }
+				.site-header .site_flex #primary-nav ul { flex-direction: column; width: 100%; align-items: flex-start; margin: 20px 0 0 0; }
+				.site-header .site_flex #primary-nav.active { transform: translateX(0); }
+				.site-header .site_flex .logo_box .mobile_cta_box { display: flex; gap: 10px; align-items: center; }
+				.site-header .mm_btn { display: flex; align-items:center; justify-content: center; height: 36px; width: 36px; background-color: #2D6927; border-radius: 6px; border: 0; transition: all 0.3s; }
+				.site-header .mm_btn svg { width: 24px; height: 24px; }
+				.site-header .mm_btn svg path { fill: #fff; }
+				.site-header .mobile_menu_toggler.mm_btn svg { stroke: #fff; }
+				.site-header .mm_btn:hover { background-color: #1C1108; }
+ 				.site-header .logo { width: 100px; }
+ 				.mobile_menu_close { margin: 0 0 0 auto; }
+ 				.site-header .site_flex #primary-nav .site_btn { width: 200px; padding: 10px 15px; }
+			}
+
+			@media(min-width: 320px) and (max-width: 767px)
+			{
+				body { font-size: 16px; line-height: 22px; }
+				.homepage section { padding: 30px 0; }
+				.homepage .container { width: 100%; }
+				.heading_box .section_tagline { font-size: 18px; letter-spacing: 1px; }
+				.heading_box .section_heading { font-size: 30px; line-height: 34px; font-weight: 500; }
+				.site_btn .number { font-size: 16px; }
+
+				.homepage_banner { height: auto!important; padding: 40px 0!important; }
+				.homepage_banner .homepage_content .tripadvisor img { width: 240px; }
+				.homepage_banner .homepage_content .banner_heading { font-size: 40px; line-height: 45px; padding: 20px 0; }
+				.homepage_banner .homepage_content .tagline { font-size: 18px; line-height: 26px; }
+				.homepage_banner .homepage_content .call_btn { padding: 5px 15px 5px 5px; }
+				.homepage_banner .homepage_content .call_btn .number { font-size: 22px; }
+
+				.our_story .video_wrapper { margin: 50px 0 0 0; }
+				.our_story .video_wrapper video { width: 100%; }
+				.our_story .video_wrapper .video_badge { width: 80px; left: 50%; top: 0; }
+
+				.cta_usp .site_flex { flex-direction: column; gap: 25px; }
+				.cta_usp .site_flex .usp_item { display: flex; }
+				.cta_usp .site_flex .usp_item .usp_icon { padding: 0 15px 0 0; }
+				.cta_usp .site_flex .usp_item .usp_icon img { width: 50px; }
+				.cta_usp .site_flex .usp_item .usp_content { text-align: left; }
+				.cta_usp .site_flex .usp_item .usp_content .heading { line-height: 1; font-size: 22px; padding: 0 0 5px 0; }
+				.cta_usp .site_flex .usp_item .usp_content .sub_heading { font-size: 16px; line-height: 24px; }
+
+				.the_destination .getting_here { margin: 30px 0 30px 0; flex-direction: column; }
+				.the_destination .getting_here .icon img { width: 50px; }
+				.the_destination .media_box img { width: 280px; }
+
+				.reserve_your_hut .site_flex { flex-direction: column; gap: 0; }
+				.reserve_your_hut .cta_box { padding: 20px 0 0 0; align-items: flex-start; }
+				.reserve_your_hut .cta_box .call_btn { padding: 5px 10px 5px 5px; }
+				.reserve_your_hut .cta_box .call_btn .number { font-size: 20px; }
+				.reserve_your_hut .cta_box .mail_cta { font-size: 18px; }
+
+				.welcome_to_agonda #accomodation_type { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+				.welcome_to_agonda #accomodation_type .nav-item { flex: 0 0 auto; }
+				.welcome_to_agonda #accomodation_type .nav-item .nav-link { white-space: nowrap; font-size: 14px; padding: 0 12px 15px 12px; }
+				/* Tab content: stack image above text */
+				.welcome_to_agonda .site_flex { flex-direction: column; }
+				.welcome_to_agonda .site_flex .media_box,
+				.welcome_to_agonda .site_flex .content_box { width: 100%; }
+				.welcome_to_agonda .site_flex .content_box { padding: 20px 0 0 0; }
+
+				.welcome_to_agonda .site_flex .content_box .index { font-size: 50px; }
+				.welcome_to_agonda .site_flex .content_box .title { font-size: 24px; }
+				.welcome_to_agonda .site_flex .content_box .our_usp li { gap: 10px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box { gap: 10px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box .number { white-space: nowrap; }
+				.welcome_to_agonda .site_flex .content_box .cta_box .icon svg { width: 20px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box .site_btn { gap: 5px; padding: 5px 15px; }
+
+				footer { background-size: contain; }
+				footer .footer_row_1 { padding: 30px 0; }
+				footer .footer_row_1 .site_flex { flex-direction: column; gap: 20px 0; }
+				footer .footer_row_1 .site_flex .col .widget_title { padding: 0 0 10px 0; letter-spacing: 1px; }
+				footer .footer_row_1 .site_flex .col .widget_list { margin: 0 0 0 0; }
+				footer .footer_row_1 .site_flex .col .widget_list li a { font-size: 16px; line-height: 20px; }
+				footer .footer_row_1 .site_flex .col_3 .widget_list li { flex-direction: row; }
+				footer .footer_row_1 .site_flex .col_4 { display: flex;  }
+				footer .footer_row_1 .site_flex .col_4 .social_media { display: flex; align-items: flex-start; }
+				footer .footer_row_1 .site_flex .col_4 .social_media img { max-height: 100px; width: auto; max-width: 150px; }
+				footer .footer_row_1 .site_flex .col_4 .social_media + .social_media { margin: 0 0 0 0; }
+				footer .footer_row_1 #agonda_social_links { margin: 15px 0 0 10px; } 
+				footer .footer_row_2 .copyright { padding: 20px 0; font-size: 14px; line-height: 18px; }
+				footer .footer_logo { width: 100px; }
+
+			}
+
+			@media(min-width: 768px) and (max-width: 991px)
+			{
+				body { font-size: 16px; line-height: 22px; }
+				.homepage section { padding: 30px 0; }
+				.homepage .container { width: 100%; max-width: 720px; }
+				.heading_box .section_tagline { font-size: 18px; letter-spacing: 1px; }
+				.heading_box .section_heading { font-size: 30px; line-height: 34px; font-weight: 500; }
+				.site_btn .number { font-size: 16px; }
+
+				.homepage_banner { height: auto!important; padding: 40px 0!important; }
+				.homepage_banner .homepage_content .tripadvisor img { width: 240px; }
+				.homepage_banner .homepage_content .banner_heading { font-size: 60px; line-height: 55px; padding: 30px 0; }
+				.homepage_banner .homepage_content .call_btn { padding: 5px 15px 5px 5px; }
+				.homepage_banner .homepage_content .call_btn .number { font-size: 22px; }
+
+				.our_story .video_wrapper video { width: 600px; }
+				.our_story .video_wrapper .video_badge { width: 100px; }
+
+				.reserve_your_hut .cta_box { flex: 1 0 310px; }
+				.reserve_your_hut .cta_box .call_btn { padding: 10px 15px; }
+				.reserve_your_hut .cta_box .call_btn .number { font-size: 22px; }
+				.reserve_your_hut .cta_box .mail_cta { font-size: 18px; }
+
+				.the_destination .media_box { text-align: center; padding: 20px 0 0 0; }
+				.the_destination .media_box img { width: 300px;	margin: 0 auto; }
+
+				.cta_usp .site_flex { gap: 30px; }
+				.cta_usp .site_flex .usp_item .usp_content .heading { font-size: 20px; white-space: nowrap; }
+				.cta_usp .site_flex .usp_item .usp_content .sub_heading { font-size: 16px; line-height: 20px; }
+
+				.welcome_to_agonda #accomodation_type { margin: 20px 0 0 0; }
+				.welcome_to_agonda .site_flex .media_box { padding: 0 30px 0 0; }
+				.welcome_to_agonda .site_flex .content_box { padding: 0 0 0 0; }
+				.welcome_to_agonda .site_flex .content_box .index { font-size: 40px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box { gap: 10px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box .site_btn .number { white-space: nowrap; }
+
+				footer { background-size: contain; }
+				footer .footer_row_1 { padding: 40px 0;  }
+				footer .footer_row_1 .site_flex { gap: 30px; flex-wrap: wrap; }
+				footer .footer_row_1 .site_flex .col .widget_title { padding: 0 0 10px 0; letter-spacing: 1px; }
+				footer .footer_row_1 .site_flex .col .widget_list { margin: 0 0 0 0; }
+				footer .footer_row_1 .site_flex .col .widget_list li a { font-size: 16px; line-height: 20px; }
+				footer .footer_row_1 .site_flex .col_1 { width: 20%; }
+				footer .footer_row_1 .site_flex .col_2 { width: calc(38% - 30px); }
+				footer .footer_row_1 .site_flex .col_3 { width: calc(42% - 30px); }
+				footer .footer_row_1 .site_flex .col_3 .widget_list li { flex-direction: row; flex-wrap: nowrap; }
+				footer .footer_row_1 .site_flex .col_4 { display: flex; width: 100%; }
+				footer .footer_row_1 .site_flex .col_4 .social_media { display: flex; align-items: flex-start; }
+				footer .footer_row_1 .site_flex .col_4 .social_media img { max-height: 100px; width: auto; max-width: 150px; }
+				footer .footer_row_1 .site_flex .col_4 .social_media + .social_media { margin: 0 0 0 0; }
+				footer .footer_row_1 #agonda_social_links { margin: 15px 0 0 10px; gap: 10px; } 
+				footer .footer_row_1 #agonda_social_links img { width: 35px; } 
+				footer .footer_row_2 .copyright { padding: 20px 0; font-size: 14px; line-height: 18px; }
+				footer .footer_logo { width: 100px; }
+			}
+
+			@media(min-width: 992px) and (max-width: 1199px)
+			{
+				body { font-size: 16px; line-height: 22px; }
+				.homepage section { padding: 30px 0; }
+				.homepage .container { width: 100%; max-width: 900px; }
+				.heading_box .section_tagline { font-size: 18px; letter-spacing: 1px; }
+				.heading_box .section_heading { font-size: 30px; line-height: 34px; font-weight: 500; }
+				.site_btn .number { font-size: 16px; }
+
+				.homepage_banner { height: auto!important; padding: 40px 0!important; }
+				.homepage_banner .homepage_content .tripadvisor img { width: 240px; }
+				.homepage_banner .homepage_content .banner_heading { font-size: 60px; line-height: 55px; padding: 30px 0; }
+				.homepage_banner .homepage_content .call_btn { padding: 5px 15px 5px 5px; }
+				.homepage_banner .homepage_content .call_btn .number { font-size: 22px; }
+
+				.our_story .video_wrapper video { width: 750px; }
+				.our_story .video_wrapper .video_badge { width: 100px; }
+
+				.welcome_to_agonda #accomodation_type { margin: 20px 0 0 0; }
+				.welcome_to_agonda .site_flex .media_box { padding: 0 30px 0 0; }
+				.welcome_to_agonda .site_flex .content_box { padding: 0 0 0 0; }
+				.welcome_to_agonda .site_flex .content_box .index { font-size: 40px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box { gap: 10px; }
+				.welcome_to_agonda .site_flex .content_box .cta_box .site_btn .number { white-space: nowrap; }
+
+				.cta_usp .site_flex .usp_item .usp_content .sub_heading { line-height: 24px; }
+
+				.reserve_your_hut .cta_box .call_btn .number { font-size: 22px; }
+				.reserve_your_hut .cta_box { width: 400px; }
+				.reserve_your_hut .cta_box .mail_cta { font-size: 18px; }
+
+				footer { background-size: contain; }
+				footer .footer_row_1 .site_flex { gap: 30px; }
+				footer .footer_row_1 .site_flex .col .widget_title { padding: 0 0 10px 0; letter-spacing: 1px; }
+				footer .footer_row_1 .site_flex .col .widget_list { margin: 0 0 0 0; }
+				footer .footer_row_1 .site_flex .col .widget_list li a { font-size: 16px; line-height: 20px; }
+				footer .footer_row_1 .site_flex .col_3 .widget_list li { flex-direction: row; flex-wrap: nowrap; }
+				footer .footer_row_1 .site_flex .col_4 .social_media img { max-height: 100px; width: auto; max-width: 140px; }
+				footer .footer_row_1 .site_flex .col_4 .social_media + .social_media { margin: 20px 0 0 0; }
+				footer .footer_row_1 #agonda_social_links { margin: 15px 0 0 10px; gap: 10px; } 
+				footer .footer_row_1 #agonda_social_links img { width: 35px; } 
+				footer .footer_row_2 .copyright { padding: 20px 0; font-size: 14px; line-height: 18px; }
+				footer .footer_logo { width: 100px; }
+				footer .footer_row_1 .site_flex .col_1 { width: calc(20% - 30px); }
+				footer .footer_row_1 .site_flex .col_2 { width: calc(30% - 30px); }
+				footer .footer_row_1 .site_flex .col_3 { width: calc(35% - 30px); }
+				footer .footer_row_1 .site_flex .col_4 { width: 15%; }
+			}
+
+			@media(min-width: 1200px) and (max-width: 1399px)
+			{
+				body { padding: 80px 0 0 0; }
+				.site-header .site_flex { height: 80px; }
+				.site-header .site_flex #primary-nav ul li a { font-size: 16px; }
+				.site-header .site_btn { padding: 10px 15px; }
+				.site-header .site_btn .number { font-size: 16px; }
+				.site-header .site_flex .logo { width: 150px; }
+				.welcome_to_agonda .site_flex .media_box { padding: 0 50px 0 0; }
+				.welcome_to_agonda .site_flex .content_box { padding: 0 0 0 0; }
+				footer .footer_logo { width: 150px; }
+				footer .footer_row_1 .site_flex { gap: 0 40px; }
+
+				.homepage_banner { height: auto!important; padding: 80px 0!important; }
+				.homepage_banner .homepage_content .banner_heading { font-size: 80px; line-height: 75px; padding: 30px 0; }
+				.homepage_banner .homepage_content .call_btn { padding: 5px 15px 5px 5px; }
+				.homepage_banner .homepage_content .call_btn .number { font-size: 22px; }
+			}
+
+			@media(min-width: 1400px) and (max-width: 1599px)
+			{
+				
+			}
+
+			@media(min-width: 1600px) and (max-width: 1799px)
+			{
+				
+			}
+		</style>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/bootstrap.min.js"></script>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container">
+				<div class="site_flex">
+					<div class="logo_box">
+						<a href="/" class="logo"><img src="images/om-sai-resort-logo.webp" alt="Agonda Goa Beach Resort" title="Agonda Goa Beach Resort" class="img-responsive"></a>
+						<div class="mobile_cta_box">
+							<a href="tel:+91-9373012510" class="mm_btn call_btn"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#phone_icon)"><path d="M24.8647 18.9207C24.8596 18.9155 24.8547 18.9104 24.8496 18.9053C24.8474 18.9031 24.8447 18.9004 24.842 18.8979L23.05 17.106C22.5464 16.6021 21.8767 16.3247 21.1643 16.3247C20.4563 16.3247 19.79 16.5989 19.2873 17.0969C19.2837 17.1003 19.2802 17.104 19.2766 17.1074L18.3242 18.0601L13.9382 13.6738L14.8904 12.7214C14.894 12.718 14.8974 12.7144 14.9009 12.7109C15.9319 11.6704 15.9292 9.98511 14.8921 8.948L13.1028 7.15845C13.0993 7.15503 13.0962 7.15186 13.093 7.14868C12.5893 6.646 11.9201 6.36914 11.2087 6.36914C10.4995 6.36914 9.83249 6.64429 9.32956 7.14355C9.32273 7.15039 9.31589 7.15723 9.3093 7.16431L8.48752 7.98584C8.05515 8.41821 7.72336 8.75 7.71042 8.76318C6.44138 10.032 6.14475 12.0547 6.87522 14.4587C7.54416 16.6606 9.01609 18.9768 11.0195 20.9805C13.8164 23.7773 17.2417 25.5146 19.9582 25.5146C21.3017 25.5146 22.4358 25.0911 23.2331 24.2935C23.2497 24.2771 23.7085 23.8184 24.2532 23.2737L24.8496 22.6772C24.8506 22.6763 24.8515 22.6753 24.8528 22.6741C25.8774 21.646 25.8872 19.9788 24.8806 18.9382C24.8755 18.9321 24.8699 18.926 24.8647 18.9207ZM23.5305 21.3445C23.5249 21.3501 23.5193 21.3557 23.5136 21.3616L22.9275 21.9478C22.3921 22.4832 21.9399 22.9353 21.9109 22.9641C21.4626 23.4124 20.8056 23.6396 19.9582 23.6396C17.7544 23.6396 14.7663 22.0754 12.3454 19.6548C10.5556 17.865 9.25022 15.8262 8.66916 13.9136C8.15696 12.2283 8.29075 10.8342 9.03684 10.0881L9.81321 9.31177L10.6479 8.47705C10.6511 8.47388 10.654 8.47095 10.657 8.46777C10.8056 8.32349 11.001 8.24414 11.2087 8.24414C11.4175 8.24414 11.614 8.32446 11.7632 8.47046C11.7651 8.47266 11.7673 8.47485 11.7698 8.47705L13.5661 10.2737C13.875 10.5825 13.875 11.085 13.5661 11.3938C13.5656 11.3943 13.5652 11.395 13.5644 11.3955V11.3958L11.9492 13.011C11.5832 13.3772 11.5832 13.9707 11.9492 14.3369L17.6614 20.0488C17.8371 20.2249 18.0757 20.3235 18.3242 20.3235C18.573 20.3235 18.8115 20.2246 18.9873 20.0488L20.5923 18.4434C20.5981 18.438 20.6037 18.4321 20.6094 18.4265C20.7585 18.2803 20.9553 18.1997 21.1643 18.1997C21.3757 18.1997 21.5744 18.2822 21.7241 18.4316L23.5158 20.2231L23.5198 20.2273C23.5217 20.2292 23.5237 20.2312 23.5254 20.2332C23.8301 20.5396 23.8315 21.0359 23.5305 21.3445Z" fill="#1C1108"/><path d="M27.3137 4.68628C24.2917 1.66431 20.2739 0 16 0C11.7261 0 7.70825 1.66431 4.68628 4.68628C1.66431 7.7085 0 11.7263 0 16C0 20.2737 1.66431 24.2917 4.68628 27.3137C7.70825 30.3357 11.7263 32 16 32C20.2737 32 24.2915 30.3357 27.3137 27.3137C30.3357 24.2917 32 20.2739 32 16C32 11.7263 30.3357 7.7085 27.3137 4.68628ZM16 30.125C8.21143 30.125 1.875 23.7883 1.875 16C1.875 8.21167 8.21143 1.87524 16 1.875C23.7886 1.87524 30.125 8.21167 30.125 16C30.1248 23.7886 23.7883 30.125 16 30.125Z" fill="#1C1108"/></g><defs><clipPath id="phone_icon"><rect width="32" height="32" fill="white"/></clipPath></defs></svg></a>
+							<a href="https://asiatech.in/booking_engine/index3?token=NzU5NQ==" target="_blank" class="mm_btn check_price"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#right_arrow)"><path d="M14 28C10.2605 28 6.74477 26.5437 4.10047 23.8995C1.45627 21.2552 0 17.7395 0 14C0 10.2605 1.45627 6.74477 4.10047 4.10047C6.74477 1.45627 10.2605 0 14 0C17.7395 0 21.2552 1.45627 23.8995 4.10047C26.5437 6.74477 28 10.2605 28 14C28 17.7395 26.5437 21.2552 23.8995 23.8995C21.2552 26.5437 17.7395 28 14 28ZM14 2.1875C7.48656 2.1875 2.1875 7.48656 2.1875 14C2.1875 20.5134 7.48656 25.8125 14 25.8125C20.5134 25.8125 25.8125 20.5134 25.8125 14C25.8125 7.48656 20.5134 2.1875 14 2.1875Z" fill="white"/><path d="M15.6407 20.3437C15.3577 20.3437 15.0749 20.2346 14.8607 20.0168C14.4372 19.5861 14.443 18.8936 14.8737 18.4701L18.5503 14.8549C18.7546 14.6501 18.8671 14.3787 18.8671 14.0901C18.8671 13.8025 18.7554 13.5318 18.5522 13.3272L14.8778 9.7527C14.4449 9.33149 14.4354 8.63904 14.8566 8.20602C15.2778 7.77306 15.9702 7.76349 16.4032 8.18475L20.0831 11.7646C20.0863 11.7678 20.0895 11.7709 20.0926 11.7741C20.7129 12.3925 21.0546 13.2151 21.0546 14.0901C21.0546 14.9652 20.7129 15.7877 20.0926 16.4061C20.0908 16.4079 20.0891 16.4097 20.0873 16.4114L16.4074 20.0299C16.1945 20.2393 15.9175 20.3437 15.6407 20.3437ZM15.6406 15.0937H7.76562C7.16155 15.0937 6.67188 14.6041 6.67188 14C6.67188 13.3959 7.16155 12.9062 7.76562 12.9062H15.6406C16.2447 12.9062 16.7344 13.3959 16.7344 14C16.7344 14.6041 16.2447 15.0937 15.6406 15.0937Z" fill="white"/></g><defs><clipPath id="right_arrow"><rect width="28" height="28" fill="white"/></clipPath></defs></svg></a>
+							<button class="mobile_menu_toggler mobile_menu_open mm_btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5 text-black"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
+						</div>
+					</div>
+
+					<nav id="primary-nav" aria-label="Primary">
+						<button class="mobile_menu_toggler mobile_menu_close mm_btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5 text-black"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+						<ul>
+							<li><a href="agonda-beach">Agonda Beach</a></li>
+							<li><a href="huts">Huts</a></li>
+							<li><a href="prices">Prices </a></li>
+							<li><a href="review">Reviews </a></li>
+							<li><a href="gallery">Gallery</a></li>
+							<li><a href="faq">Faq</a></li>
+							<li><a href="contact">Contact us </a></li>
+							<li>
+								<a href="tel:+91-9373012510" class="site_btn call_btn">
+									<span class="icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#phone_icon)"><path d="M24.8647 18.9207C24.8596 18.9155 24.8547 18.9104 24.8496 18.9053C24.8474 18.9031 24.8447 18.9004 24.842 18.8979L23.05 17.106C22.5464 16.6021 21.8767 16.3247 21.1643 16.3247C20.4563 16.3247 19.79 16.5989 19.2873 17.0969C19.2837 17.1003 19.2802 17.104 19.2766 17.1074L18.3242 18.0601L13.9382 13.6738L14.8904 12.7214C14.894 12.718 14.8974 12.7144 14.9009 12.7109C15.9319 11.6704 15.9292 9.98511 14.8921 8.948L13.1028 7.15845C13.0993 7.15503 13.0962 7.15186 13.093 7.14868C12.5893 6.646 11.9201 6.36914 11.2087 6.36914C10.4995 6.36914 9.83249 6.64429 9.32956 7.14355C9.32273 7.15039 9.31589 7.15723 9.3093 7.16431L8.48752 7.98584C8.05515 8.41821 7.72336 8.75 7.71042 8.76318C6.44138 10.032 6.14475 12.0547 6.87522 14.4587C7.54416 16.6606 9.01609 18.9768 11.0195 20.9805C13.8164 23.7773 17.2417 25.5146 19.9582 25.5146C21.3017 25.5146 22.4358 25.0911 23.2331 24.2935C23.2497 24.2771 23.7085 23.8184 24.2532 23.2737L24.8496 22.6772C24.8506 22.6763 24.8515 22.6753 24.8528 22.6741C25.8774 21.646 25.8872 19.9788 24.8806 18.9382C24.8755 18.9321 24.8699 18.926 24.8647 18.9207ZM23.5305 21.3445C23.5249 21.3501 23.5193 21.3557 23.5136 21.3616L22.9275 21.9478C22.3921 22.4832 21.9399 22.9353 21.9109 22.9641C21.4626 23.4124 20.8056 23.6396 19.9582 23.6396C17.7544 23.6396 14.7663 22.0754 12.3454 19.6548C10.5556 17.865 9.25022 15.8262 8.66916 13.9136C8.15696 12.2283 8.29075 10.8342 9.03684 10.0881L9.81321 9.31177L10.6479 8.47705C10.6511 8.47388 10.654 8.47095 10.657 8.46777C10.8056 8.32349 11.001 8.24414 11.2087 8.24414C11.4175 8.24414 11.614 8.32446 11.7632 8.47046C11.7651 8.47266 11.7673 8.47485 11.7698 8.47705L13.5661 10.2737C13.875 10.5825 13.875 11.085 13.5661 11.3938C13.5656 11.3943 13.5652 11.395 13.5644 11.3955V11.3958L11.9492 13.011C11.5832 13.3772 11.5832 13.9707 11.9492 14.3369L17.6614 20.0488C17.8371 20.2249 18.0757 20.3235 18.3242 20.3235C18.573 20.3235 18.8115 20.2246 18.9873 20.0488L20.5923 18.4434C20.5981 18.438 20.6037 18.4321 20.6094 18.4265C20.7585 18.2803 20.9553 18.1997 21.1643 18.1997C21.3757 18.1997 21.5744 18.2822 21.7241 18.4316L23.5158 20.2231L23.5198 20.2273C23.5217 20.2292 23.5237 20.2312 23.5254 20.2332C23.8301 20.5396 23.8315 21.0359 23.5305 21.3445Z" fill="#1C1108"/><path d="M27.3137 4.68628C24.2917 1.66431 20.2739 0 16 0C11.7261 0 7.70825 1.66431 4.68628 4.68628C1.66431 7.7085 0 11.7263 0 16C0 20.2737 1.66431 24.2917 4.68628 27.3137C7.70825 30.3357 11.7263 32 16 32C20.2737 32 24.2915 30.3357 27.3137 27.3137C30.3357 24.2917 32 20.2739 32 16C32 11.7263 30.3357 7.7085 27.3137 4.68628ZM16 30.125C8.21143 30.125 1.875 23.7883 1.875 16C1.875 8.21167 8.21143 1.87524 16 1.875C23.7886 1.87524 30.125 8.21167 30.125 16C30.1248 23.7886 23.7883 30.125 16 30.125Z" fill="#1C1108"/></g><defs><clipPath id="phone_icon"><rect width="32" height="32" fill="white"/></clipPath></defs></svg></span>
+									<span class="number">+91-9373012510</span>
+								</a>
+							</li>
+							<li>
+								<a href="https://asiatech.in/booking_engine/index3?token=NzU5NQ==" target="_blank" class="site_btn check_price">
+									<span class="number">Book Now!</span>
+									<span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#right_arrow)"><path d="M14 28C10.2605 28 6.74477 26.5437 4.10047 23.8995C1.45627 21.2552 0 17.7395 0 14C0 10.2605 1.45627 6.74477 4.10047 4.10047C6.74477 1.45627 10.2605 0 14 0C17.7395 0 21.2552 1.45627 23.8995 4.10047C26.5437 6.74477 28 10.2605 28 14C28 17.7395 26.5437 21.2552 23.8995 23.8995C21.2552 26.5437 17.7395 28 14 28ZM14 2.1875C7.48656 2.1875 2.1875 7.48656 2.1875 14C2.1875 20.5134 7.48656 25.8125 14 25.8125C20.5134 25.8125 25.8125 20.5134 25.8125 14C25.8125 7.48656 20.5134 2.1875 14 2.1875Z" fill="white"/><path d="M15.6407 20.3437C15.3577 20.3437 15.0749 20.2346 14.8607 20.0168C14.4372 19.5861 14.443 18.8936 14.8737 18.4701L18.5503 14.8549C18.7546 14.6501 18.8671 14.3787 18.8671 14.0901C18.8671 13.8025 18.7554 13.5318 18.5522 13.3272L14.8778 9.7527C14.4449 9.33149 14.4354 8.63904 14.8566 8.20602C15.2778 7.77306 15.9702 7.76349 16.4032 8.18475L20.0831 11.7646C20.0863 11.7678 20.0895 11.7709 20.0926 11.7741C20.7129 12.3925 21.0546 13.2151 21.0546 14.0901C21.0546 14.9652 20.7129 15.7877 20.0926 16.4061C20.0908 16.4079 20.0891 16.4097 20.0873 16.4114L16.4074 20.0299C16.1945 20.2393 15.9175 20.3437 15.6407 20.3437ZM15.6406 15.0937H7.76562C7.16155 15.0937 6.67188 14.6041 6.67188 14C6.67188 13.3959 7.16155 12.9062 7.76562 12.9062H15.6406C16.2447 12.9062 16.7344 13.3959 16.7344 14C16.7344 14.6041 16.2447 15.0937 15.6406 15.0937Z" fill="white"/></g><defs><clipPath id="right_arrow"><rect width="28" height="28" fill="white"/></clipPath></defs></svg></span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</header>
+		<main class="homepage">
+			<section class="homepage_banner">
+				<div class="container">
+					<div class="homepage_content">
+						<div class="tripadvisor">
+							<img src="images/tripadvisor-rank-of-agonda.webp" alt="Tripadvisor Rank of Agonda" title="Tripadvisor Rank of Agonda">
+						</div>
+						<h1 class="banner_heading">Soulful escapes<br>on pristine shores.</h1>
+						<div class="tagline">Discover Goa's #1 rated beachside retreat. Hand-crafted wooden huts, waking up to the sound of the ocean.</div>
+						<a href="tel:+91-9373012510" class="site_btn call_btn">
+							<span class="icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#phone_icon)"><path d="M24.8647 18.9207C24.8596 18.9155 24.8547 18.9104 24.8496 18.9053C24.8474 18.9031 24.8447 18.9004 24.842 18.8979L23.05 17.106C22.5464 16.6021 21.8767 16.3247 21.1643 16.3247C20.4563 16.3247 19.79 16.5989 19.2873 17.0969C19.2837 17.1003 19.2802 17.104 19.2766 17.1074L18.3242 18.0601L13.9382 13.6738L14.8904 12.7214C14.894 12.718 14.8974 12.7144 14.9009 12.7109C15.9319 11.6704 15.9292 9.98511 14.8921 8.948L13.1028 7.15845C13.0993 7.15503 13.0962 7.15186 13.093 7.14868C12.5893 6.646 11.9201 6.36914 11.2087 6.36914C10.4995 6.36914 9.83249 6.64429 9.32956 7.14355C9.32273 7.15039 9.31589 7.15723 9.3093 7.16431L8.48752 7.98584C8.05515 8.41821 7.72336 8.75 7.71042 8.76318C6.44138 10.032 6.14475 12.0547 6.87522 14.4587C7.54416 16.6606 9.01609 18.9768 11.0195 20.9805C13.8164 23.7773 17.2417 25.5146 19.9582 25.5146C21.3017 25.5146 22.4358 25.0911 23.2331 24.2935C23.2497 24.2771 23.7085 23.8184 24.2532 23.2737L24.8496 22.6772C24.8506 22.6763 24.8515 22.6753 24.8528 22.6741C25.8774 21.646 25.8872 19.9788 24.8806 18.9382C24.8755 18.9321 24.8699 18.926 24.8647 18.9207ZM23.5305 21.3445C23.5249 21.3501 23.5193 21.3557 23.5136 21.3616L22.9275 21.9478C22.3921 22.4832 21.9399 22.9353 21.9109 22.9641C21.4626 23.4124 20.8056 23.6396 19.9582 23.6396C17.7544 23.6396 14.7663 22.0754 12.3454 19.6548C10.5556 17.865 9.25022 15.8262 8.66916 13.9136C8.15696 12.2283 8.29075 10.8342 9.03684 10.0881L9.81321 9.31177L10.6479 8.47705C10.6511 8.47388 10.654 8.47095 10.657 8.46777C10.8056 8.32349 11.001 8.24414 11.2087 8.24414C11.4175 8.24414 11.614 8.32446 11.7632 8.47046C11.7651 8.47266 11.7673 8.47485 11.7698 8.47705L13.5661 10.2737C13.875 10.5825 13.875 11.085 13.5661 11.3938C13.5656 11.3943 13.5652 11.395 13.5644 11.3955V11.3958L11.9492 13.011C11.5832 13.3772 11.5832 13.9707 11.9492 14.3369L17.6614 20.0488C17.8371 20.2249 18.0757 20.3235 18.3242 20.3235C18.573 20.3235 18.8115 20.2246 18.9873 20.0488L20.5923 18.4434C20.5981 18.438 20.6037 18.4321 20.6094 18.4265C20.7585 18.2803 20.9553 18.1997 21.1643 18.1997C21.3757 18.1997 21.5744 18.2822 21.7241 18.4316L23.5158 20.2231L23.5198 20.2273C23.5217 20.2292 23.5237 20.2312 23.5254 20.2332C23.8301 20.5396 23.8315 21.0359 23.5305 21.3445Z" fill="#1C1108"/><path d="M27.3137 4.68628C24.2917 1.66431 20.2739 0 16 0C11.7261 0 7.70825 1.66431 4.68628 4.68628C1.66431 7.7085 0 11.7263 0 16C0 20.2737 1.66431 24.2917 4.68628 27.3137C7.70825 30.3357 11.7263 32 16 32C20.2737 32 24.2915 30.3357 27.3137 27.3137C30.3357 24.2917 32 20.2739 32 16C32 11.7263 30.3357 7.7085 27.3137 4.68628ZM16 30.125C8.21143 30.125 1.875 23.7883 1.875 16C1.875 8.21167 8.21143 1.87524 16 1.875C23.7886 1.87524 30.125 8.21167 30.125 16C30.1248 23.7886 23.7883 30.125 16 30.125Z" fill="#1C1108"/></g><defs><clipPath id="phone_icon"><rect width="32" height="32" fill="white"/></clipPath></defs></svg></span>
+							<span class="number">+91-9373012510</span>
+						</a>
+					</div>
+				</div>
+			</section>
+			<section class="our_story">
+				<div class="container">
+					<div class="heading_box">
+						<div class="section_tagline">Our Story</div>
+						<h2 class="section_heading">Welcome to <span>Om Sai Beach Resort</span></h2>
+					</div>
+					<div class="section_content">
+						<p>Om Sai beach huts welcomes you to the land of sun, sand, and relaxation: Goa. Our beach cottages are situated near to the quaint northern end of the beach right on the sand under a shady coconut grove. Step outside of the comfort of your beach hut and you are on the Agonda beach.</p>
+						<p>We have 16 huts of which 7 huts are full sea view huts. These large beach view huts have triple occupancy and offer comfortable beds, mirrors, huge bathroom with running hot water, sit-our verandah with chairs and table, and a view that is second to none. Our garden view huts offer a relaxing stay too and are right behind the sea facing huts with great facilities.</p>
+					</div>
+					<div class="video_wrapper">
+						<img src="images/tripadvisor-logo-agonda.webp" class="video_badge">
+						<video autoplay muted loop>
+							<source src="https://www.agondagoa.com/assets/video/video_gallery/sai_resort_video_05.mp4" type="video/mp4">
+						</video>
+					</div>
+				</div>
+			</section>
+			<section class="welcome_to_agonda">
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-6">
+							<div class="heading_box">
+								<div class="section_tagline">The Sanctuaries</div>
+								<h2 class="section_heading">Best Beach Cottages <span>in Goa</span></h2>
+							</div>
+						</div>
+						<div class="col-sm-6">
+							<p>Our guests love staying with us and their appreciation is visible in the great reviews that Om Sai has on hotel review website Tripadvisor. We also regularly get repeat bookings for Om Sai every year. This encourages us to keep improving the design of our cottages and the facilities that we provide to our guests and their families/friends.</p>
+							<p>Come and enjoy a blissful beach experience with us. It is hard to beat watching the sun set over the Arabian Sea whilst sipping a gorgeous cocktail! Book with us directly and before others do, so that we can honor your requests quickly.</p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-12">
+							<ul class="nav nav-tabs" id="accomodation_type" role="tablist">
+								<li class="nav-item active" role="presentation"><button class="nav-link" id="nav_sea_view" data-toggle="tab" data-target="#sea_view" type="button" role="tab" aria-controls="sea_view" aria-selected="true">01 Sea-View Cottage</button></li>
+								<li class="nav-item" role="presentation"><button class="nav-link" id="nav_garden_hut" data-toggle="tab" data-target="#garden_hut" type="button" role="tab" aria-controls="garden_hut" aria-selected="false">02 Garden Hut</button></li>
+								<li class="nav-item" role="presentation"><button class="nav-link" id="nav_beachfront_suite" data-toggle="tab" data-target="#beachfront_suite" type="button" role="tab" aria-controls="beachfront_suite" aria-selected="false">03 Beachfront Suite</button></li>
+							</ul>
+							<div class="tab-content" id="accomodation_type_content">
+								<div class="tab-pane active" id="sea_view" role="tabpanel" aria-labelledby="nav_sea_view">
+									<div class="site_flex">
+										<div class="media_box">
+											<img src="images/best-beach-cottage.webp" class="img-responsive" alt="Sea-View Cottage">
+										</div>
+										<div class="content_box">
+											<div class="index">01</div>
+											<div class="title">Sea-View Cottage</div>
+											<div class="description">Unobstructed views of the Arabian Sea. Step directly from your private veranda onto the soft white sand. Features a king-size bed and open-to-sky shower.</div>
+											<ul class="our_usp">
+												<li><img src="images/usp_ocean_view.webp" alt="">Ocean View</li>
+												<li><img src="images/usp_wifi.webp" alt="">Wifi</li>
+												<li><img src="images/usp_king_bed.webp" alt="">King Bed</li>
+												<li><img src="images/usp_ac.webp" alt="">AC</li>
+											</ul>
+											<div class="cta_box">
+												<a href="tel:+91-9373012510" class="site_btn call_btn">
+													<span class="icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#phone_icon)"><path d="M24.8647 18.9207C24.8596 18.9155 24.8547 18.9104 24.8496 18.9053C24.8474 18.9031 24.8447 18.9004 24.842 18.8979L23.05 17.106C22.5464 16.6021 21.8767 16.3247 21.1643 16.3247C20.4563 16.3247 19.79 16.5989 19.2873 17.0969C19.2837 17.1003 19.2802 17.104 19.2766 17.1074L18.3242 18.0601L13.9382 13.6738L14.8904 12.7214C14.894 12.718 14.8974 12.7144 14.9009 12.7109C15.9319 11.6704 15.9292 9.98511 14.8921 8.948L13.1028 7.15845C13.0993 7.15503 13.0962 7.15186 13.093 7.14868C12.5893 6.646 11.9201 6.36914 11.2087 6.36914C10.4995 6.36914 9.83249 6.64429 9.32956 7.14355C9.32273 7.15039 9.31589 7.15723 9.3093 7.16431L8.48752 7.98584C8.05515 8.41821 7.72336 8.75 7.71042 8.76318C6.44138 10.032 6.14475 12.0547 6.87522 14.4587C7.54416 16.6606 9.01609 18.9768 11.0195 20.9805C13.8164 23.7773 17.2417 25.5146 19.9582 25.5146C21.3017 25.5146 22.4358 25.0911 23.2331 24.2935C23.2497 24.2771 23.7085 23.8184 24.2532 23.2737L24.8496 22.6772C24.8506 22.6763 24.8515 22.6753 24.8528 22.6741C25.8774 21.646 25.8872 19.9788 24.8806 18.9382C24.8755 18.9321 24.8699 18.926 24.8647 18.9207ZM23.5305 21.3445C23.5249 21.3501 23.5193 21.3557 23.5136 21.3616L22.9275 21.9478C22.3921 22.4832 21.9399 22.9353 21.9109 22.9641C21.4626 23.4124 20.8056 23.6396 19.9582 23.6396C17.7544 23.6396 14.7663 22.0754 12.3454 19.6548C10.5556 17.865 9.25022 15.8262 8.66916 13.9136C8.15696 12.2283 8.29075 10.8342 9.03684 10.0881L9.81321 9.31177L10.6479 8.47705C10.6511 8.47388 10.654 8.47095 10.657 8.46777C10.8056 8.32349 11.001 8.24414 11.2087 8.24414C11.4175 8.24414 11.614 8.32446 11.7632 8.47046C11.7651 8.47266 11.7673 8.47485 11.7698 8.47705L13.5661 10.2737C13.875 10.5825 13.875 11.085 13.5661 11.3938C13.5656 11.3943 13.5652 11.395 13.5644 11.3955V11.3958L11.9492 13.011C11.5832 13.3772 11.5832 13.9707 11.9492 14.3369L17.6614 20.0488C17.8371 20.2249 18.0757 20.3235 18.3242 20.3235C18.573 20.3235 18.8115 20.2246 18.9873 20.0488L20.5923 18.4434C20.5981 18.438 20.6037 18.4321 20.6094 18.4265C20.7585 18.2803 20.9553 18.1997 21.1643 18.1997C21.3757 18.1997 21.5744 18.2822 21.7241 18.4316L23.5158 20.2231L23.5198 20.2273C23.5217 20.2292 23.5237 20.2312 23.5254 20.2332C23.8301 20.5396 23.8315 21.0359 23.5305 21.3445Z" fill="#1C1108"/><path d="M27.3137 4.68628C24.2917 1.66431 20.2739 0 16 0C11.7261 0 7.70825 1.66431 4.68628 4.68628C1.66431 7.7085 0 11.7263 0 16C0 20.2737 1.66431 24.2917 4.68628 27.3137C7.70825 30.3357 11.7263 32 16 32C20.2737 32 24.2915 30.3357 27.3137 27.3137C30.3357 24.2917 32 20.2739 32 16C32 11.7263 30.3357 7.7085 27.3137 4.68628ZM16 30.125C8.21143 30.125 1.875 23.7883 1.875 16C1.875 8.21167 8.21143 1.87524 16 1.875C23.7886 1.87524 30.125 8.21167 30.125 16C30.1248 23.7886 23.7883 30.125 16 30.125Z" fill="#1C1108"/></g><defs><clipPath id="phone_icon"><rect width="32" height="32" fill="white"/></clipPath></defs></svg></span>
+													<span class="number">+91-9373012510</span>
+												</a>
+												<a href="" class="site_btn check_price">
+													<span class="number">Check Price</span>
+													<span class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#right_arrow)"><path d="M14 28C10.2605 28 6.74477 26.5437 4.10047 23.8995C1.45627 21.2552 0 17.7395 0 14C0 10.2605 1.45627 6.74477 4.10047 4.10047C6.74477 1.45627 10.2605 0 14 0C17.7395 0 21.2552 1.45627 23.8995 4.10047C26.5437 6.74477 28 10.2605 28 14C28 17.7395 26.5437 21.2552 23.8995 23.8995C21.2552 26.5437 17.7395 28 14 28ZM14 2.1875C7.48656 2.1875 2.1875 7.48656 2.1875 14C2.1875 20.5134 7.48656 25.8125 14 25.8125C20.5134 25.8125 25.8125 20.5134 25.8125 14C25.8125 7.48656 20.5134 2.1875 14 2.1875Z" fill="white"/><path d="M15.6407 20.3437C15.3577 20.3437 15.0749 20.2346 14.8607 20.0168C14.4372 19.5861 14.443 18.8936 14.8737 18.4701L18.5503 14.8549C18.7546 14.6501 18.8671 14.3787 18.8671 14.0901C18.8671 13.8025 18.7554 13.5318 18.5522 13.3272L14.8778 9.7527C14.4449 9.33149 14.4354 8.63904 14.8566 8.20602C15.2778 7.77306 15.9702 7.76349 16.4032 8.18475L20.0831 11.7646C20.0863 11.7678 20.0895 11.7709 20.0926 11.7741C20.7129 12.3925 21.0546 13.2151 21.0546 14.0901C21.0546 14.9652 20.7129 15.7877 20.0926 16.4061C20.0908 16.4079 20.0891 16.4097 20.0873 16.4114L16.4074 20.0299C16.1945 20.2393 15.9175 20.3437 15.6407 20.3437ZM15.6406 15.0937H7.76562C7.16155 15.0937 6.67188 14.6041 6.67188 14C6.67188 13.3959 7.16155 12.9062 7.76562 12.9062H15.6406C16.2447 12.9062 16.7344 13.3959 16.7344 14C16.7344 14.6041 16.2447 15.0937 15.6406 15.0937Z" fill="white"/></g><defs><clipPath id="right_arrow"><rect width="28" height="28" fill="white"/></clipPath></defs></svg></span>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane fade" id="garden_hut" role="tabpanel" aria-labelledby="nav_garden_hut">
+								</div>
+								<div class="tab-pane fade" id="beachfront_suite" role="tabpanel" aria-labelledby="nav_beachfront_suite">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="cta_usp">
+				<div class="container">
+					<div class="site_flex">
+						<div class="usp_item">
+							<div class="usp_icon"><img src="images/cta_usp_access.webp"></div>
+							<div class="usp_content">
+								<h4 class="heading">Beach Access</h4>
+								<div class="sub_heading">Direct step onto the sands</div>
+							</div>
+						</div>
+						<div class="usp_item">
+							<div class="usp_icon"><img src="images/cta_usp_breeze.webp"></div>
+							<div class="usp_content">
+								<h4 class="heading">Ocean Breeze</h4>
+								<div class="sub_heading">Natural ventilation & fans</div>
+							</div>
+						</div>
+						<div class="usp_item">
+							<div class="usp_icon"><img src="images/cta_usp_wifi.webp"></div>
+							<div class="usp_content">
+								<h4 class="heading">Free Wi-Fi</h4>
+								<div class="sub_heading">Stay connected if you choose</div>
+							</div>
+						</div>
+						<div class="usp_item">
+							<div class="usp_icon"><img src="images/cta_usp_serving.webp"></div>
+							<div class="usp_content">
+								<h4 class="heading">Restaurant</h4>
+								<div class="sub_heading">Fresh local & global cuisine</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="visual_journey">
+				<div class="container">
+					<div class="heading_box text_center">
+						<div class="section_tagline">Visual Journey</div>
+						<h2 class="section_heading">A Picture is Worth <span>A Thousand Words</span></h2>
+					</div>
+					<div class="cta_row">
+						<a href="https://www.agondagoa.com/review" class="site_btn">
+							<span class="number">Show More</span>
+							<span class="icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 6.36377C0.447715 6.36377 0 6.81148 0 7.36377C0 7.91605 0.447715 8.36377 1 8.36377V7.36377V6.36377ZM14.7071 8.07088C15.0976 7.68035 15.0976 7.04719 14.7071 6.65666L8.34315 0.292702C7.95262 -0.0978227 7.31946 -0.0978227 6.92893 0.292702C6.53841 0.683226 6.53841 1.31639 6.92893 1.70692L12.5858 7.36377L6.92893 13.0206C6.53841 13.4111 6.53841 14.0443 6.92893 14.4348C7.31946 14.8254 7.95262 14.8254 8.34315 14.4348L14.7071 8.07088ZM1 7.36377V8.36377H14V7.36377V6.36377H1V7.36377Z" fill="black"/></svg></span>
+						</a>
+					</div>
+				</div>
+			</section>
+			<section class="guest_stories">
+				<div class="container">
+					<div class="heading_box">
+						<div class="section_tagline">Guest Stories</div>
+						<h2 class="section_heading">Words from <span>Our Guests</span></h2>
+					</div>
+					<div class="review_box">
+						<script defer async src='https://cdn.trustindex.io/loader.js?66ac16450f9658581256fcce811'></script>
+						<div class="cta_row">
+							<a href="https://www.agondagoa.com/review" class="site_btn">
+								<span class="number">Read More Reviews</span>
+								<span class="icon"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 6.36377C0.447715 6.36377 0 6.81148 0 7.36377C0 7.91605 0.447715 8.36377 1 8.36377V7.36377V6.36377ZM14.7071 8.07088C15.0976 7.68035 15.0976 7.04719 14.7071 6.65666L8.34315 0.292702C7.95262 -0.0978227 7.31946 -0.0978227 6.92893 0.292702C6.53841 0.683226 6.53841 1.31639 6.92893 1.70692L12.5858 7.36377L6.92893 13.0206C6.53841 13.4111 6.53841 14.0443 6.92893 14.4348C7.31946 14.8254 7.95262 14.8254 8.34315 14.4348L14.7071 8.07088ZM1 7.36377V8.36377H14V7.36377V6.36377H1V7.36377Z" fill="black"/></svg></span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="the_destination">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-7">
+							<div class="heading_box">
+								<div class="section_tagline">The Destination</div>
+								<h2 class="section_heading">Agonda Beach, <span>South Goa</span></h2>
+							</div>
+							<div class="section_content">
+								<p>Far from the crowded northern beaches, Agonda remains a pristine stretch of coastline where turtles still nest and time slows down. A two-mile crescent of white sand framed by casuarina palms and a calm, swimmable ocean.</p>
+								<p>Om Sai Beach Huts occupies a prime, peaceful spot directly on the beach, giving you immediate access to the Arabian Sea while keeping you steps away from Agonda's charming local cafes, boutiques, and wellness centers.</p>
+							</div>
+							<div class="getting_here">
+								<div class="icon"><img src="images/the_destination.webp" class="img-responsive" alt="Find your Agonda Beach, South Goa"></div>
+								<div class="content_box">
+									<div class="heading">Getting Here</div>
+									<div class="description">Approximately 90 minutes (60km) from Goa International Airport (Dabolim) and 40 minutes from Canacona Railway Station. We arrange private airport transfers for our guests.</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-5">
+							<div class="media_box"><img src="images/window.webp" class="img-responsive"></div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="reserve_your_hut">
+				<div class="container">
+					<div class="site_flex">
+						<div class="heading_box">
+							<div class="section_tagline">Reserve Your Hut</div>
+							<h2 class="section_heading">Find your Agonda.</h2>
+							<p>We highly recommend booking direct to secure the best rates and availability.</p>
+						</div>
+						<div class="cta_box">
+							<a href="tel:+91-9373012510" class="site_btn call_btn">
+								<span class="icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#phone_icon)"><path d="M24.8647 18.9207C24.8596 18.9155 24.8547 18.9104 24.8496 18.9053C24.8474 18.9031 24.8447 18.9004 24.842 18.8979L23.05 17.106C22.5464 16.6021 21.8767 16.3247 21.1643 16.3247C20.4563 16.3247 19.79 16.5989 19.2873 17.0969C19.2837 17.1003 19.2802 17.104 19.2766 17.1074L18.3242 18.0601L13.9382 13.6738L14.8904 12.7214C14.894 12.718 14.8974 12.7144 14.9009 12.7109C15.9319 11.6704 15.9292 9.98511 14.8921 8.948L13.1028 7.15845C13.0993 7.15503 13.0962 7.15186 13.093 7.14868C12.5893 6.646 11.9201 6.36914 11.2087 6.36914C10.4995 6.36914 9.83249 6.64429 9.32956 7.14355C9.32273 7.15039 9.31589 7.15723 9.3093 7.16431L8.48752 7.98584C8.05515 8.41821 7.72336 8.75 7.71042 8.76318C6.44138 10.032 6.14475 12.0547 6.87522 14.4587C7.54416 16.6606 9.01609 18.9768 11.0195 20.9805C13.8164 23.7773 17.2417 25.5146 19.9582 25.5146C21.3017 25.5146 22.4358 25.0911 23.2331 24.2935C23.2497 24.2771 23.7085 23.8184 24.2532 23.2737L24.8496 22.6772C24.8506 22.6763 24.8515 22.6753 24.8528 22.6741C25.8774 21.646 25.8872 19.9788 24.8806 18.9382C24.8755 18.9321 24.8699 18.926 24.8647 18.9207ZM23.5305 21.3445C23.5249 21.3501 23.5193 21.3557 23.5136 21.3616L22.9275 21.9478C22.3921 22.4832 21.9399 22.9353 21.9109 22.9641C21.4626 23.4124 20.8056 23.6396 19.9582 23.6396C17.7544 23.6396 14.7663 22.0754 12.3454 19.6548C10.5556 17.865 9.25022 15.8262 8.66916 13.9136C8.15696 12.2283 8.29075 10.8342 9.03684 10.0881L9.81321 9.31177L10.6479 8.47705C10.6511 8.47388 10.654 8.47095 10.657 8.46777C10.8056 8.32349 11.001 8.24414 11.2087 8.24414C11.4175 8.24414 11.614 8.32446 11.7632 8.47046C11.7651 8.47266 11.7673 8.47485 11.7698 8.47705L13.5661 10.2737C13.875 10.5825 13.875 11.085 13.5661 11.3938C13.5656 11.3943 13.5652 11.395 13.5644 11.3955V11.3958L11.9492 13.011C11.5832 13.3772 11.5832 13.9707 11.9492 14.3369L17.6614 20.0488C17.8371 20.2249 18.0757 20.3235 18.3242 20.3235C18.573 20.3235 18.8115 20.2246 18.9873 20.0488L20.5923 18.4434C20.5981 18.438 20.6037 18.4321 20.6094 18.4265C20.7585 18.2803 20.9553 18.1997 21.1643 18.1997C21.3757 18.1997 21.5744 18.2822 21.7241 18.4316L23.5158 20.2231L23.5198 20.2273C23.5217 20.2292 23.5237 20.2312 23.5254 20.2332C23.8301 20.5396 23.8315 21.0359 23.5305 21.3445Z" fill="#1C1108"/><path d="M27.3137 4.68628C24.2917 1.66431 20.2739 0 16 0C11.7261 0 7.70825 1.66431 4.68628 4.68628C1.66431 7.7085 0 11.7263 0 16C0 20.2737 1.66431 24.2917 4.68628 27.3137C7.70825 30.3357 11.7263 32 16 32C20.2737 32 24.2915 30.3357 27.3137 27.3137C30.3357 24.2917 32 20.2739 32 16C32 11.7263 30.3357 7.7085 27.3137 4.68628ZM16 30.125C8.21143 30.125 1.875 23.7883 1.875 16C1.875 8.21167 8.21143 1.87524 16 1.875C23.7886 1.87524 30.125 8.21167 30.125 16C30.1248 23.7886 23.7883 30.125 16 30.125Z" fill="#1C1108"/></g><defs><clipPath id="phone_icon"><rect width="32" height="32" fill="white"/></clipPath></defs></svg></span>
+								<span class="number">+91-9373012510</span>
+							</a>
+							<div class="mail_cta">
+								E-mail: <a href="mailto:omsaiagondagoa@gmail.com">omsaiagondagoa@gmail.com</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<footer>
+			<div class="footer_row_1">
+				<div class="container">
+					<div class="site_flex">
+						<div class="col col_1">
+							<a href="https://www.agondagoa.com/">
+								<img src="images/footer-logo-agonda.webp" alt="Logo - Agonda Beach Resort" title="Logo - Agonda Beach Resort" class="footer_logo">
+							</a>
+							<ul id="agonda_social_links">
+								<li><a href="" target="_blank"><img src="images/footer-social-facebook.webp" alt="Agonda Facebook"></a></li>
+								<li><a href="https://www.instagram.com/omsaibeachhuts/" target="_blank"><img src="images/footer-social-instagram.webp" alt="Agonda Instagram"></a></li>
+								<li><a href="https://wa.me/9373012510" target="_blank"><img src="images/footer-social-whatsapp.webp" alt="Agonda Whatsapp"></a></li>
+							</ul>
+						</div>
+						<div class="col col_2">
+							<nav aria-labelledby="quick_links">
+								<h2 id="quick_links" class="widget_title">Quick Links</h2>
+								<ul class="widget_list">
+									<li><a href="agonda">Agonda</a></li>
+									<li><a href="resorts-in-goa">Resorts in Goa</a></li>
+									<li><a href="goa-beach-huts">Goa Beach Huts</a></li>
+									<li><a href="goa-beach-cottage">Goa Beach Cottages</a></li>
+									<li><a href="agonda-beach-acomodation">Agonda Beach Accommodation</a></li>
+								</ul>
+							</nav>
+						</div>
+						<div class="col col_3">
+							<nav aria-labelledby="contact_us">
+								<h2 id="contact_us" class="widget_title">Contact Us</h2>
+								<ul class="widget_list">
+									<li class="site_flex">
+										<div class="icon_box"><img src="images/footer-icon-location.webp" alt="Agonda Address" aria-labelledby="agonda_address"></div>
+										<div class="content_box">
+											<a href="" target="_blank">
+												<address id="agonda_address">South Goa H.no.269-A, Dovolkazon Agonda, Canacona, Goa 403702</address>
+											</a>
+										</div>
+									</li>
+									<li class="site_flex">
+										<div class="icon_box"><img src="images/footer-icon-phone.webp" alt="Agonda Contact"></div>
+										<div class="content_box">
+											<div class="phone_box"><a href="tel:+91 93730 12510">+91 93730 12510</a></div>
+											<div class="phone_box"><a href="tel:++91 99234 82112">+91 99234 82112</a></div>
+										</div>
+									</li>
+									<li class="site_flex">
+										<div class="icon_box"><img src="images/footer-icon-envelop.webp" alt="Agonda Contact"></div>
+										<div class="content_box">
+											<a href="mailto:omsaiagondagoa@gmail.com">omsaiagondagoa@gmail.com</a>
+										</div>
+									</li>
+								</ul>
+							</nav>
+						</div>
+						<div class="col col_4">
+							<div class="social_media">
+								<img src="images/footer-facebook-likes.webp" alt="Facebook Likes" title="Facebook Likes">
+							</div>
+							<div class="social_media">
+								<img src="images/footer-tripadvisor.webp" alt="Tripadvisor - Certificate of Excellence" title="Tripadvisor - Certificate of Excellence">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="footer_row_2">
+				<div class="container">
+					<div class="copyright">Copyright &copy; 2026 Agonda Beach Goa. All rights reserved.</div>
+				</div>
+			</div>
+		</footer>
+		<script>
+			$(document).ready(function(){
+				$(".mobile_menu_toggler").click(function(){
+					$("#primary-nav").toggleClass('active');
+				});
+			});
+		</script>
+	</body>
+</html>
